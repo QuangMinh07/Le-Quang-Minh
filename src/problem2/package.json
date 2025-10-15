@@ -1,0 +1,30 @@
+{
+  "name": "switcheo-currency-swap",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Currency swap form for Switcheo interview challenge - Problem 2",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "serve": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.6.0"
+  },
+  "keywords": [
+    "switcheo",
+    "currency",
+    "swap",
+    "defi",
+    "crypto",
+    "vite",
+    "problem2"
+  ],
+  "author": "Switcheo Interview Candidate",
+  "license": "MIT"
+}

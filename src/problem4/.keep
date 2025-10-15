@@ -1,0 +1,150 @@
+// Three unique implementations of sum_to_n function in TypeScript
+// Input: n - any integer
+// Output: summation to n, i.e. sum_to_n(5) === 1 + 2 + 3 + 4 + 5 === 15
+
+// Implementation A: Mathematical formula (Gauss's formula)
+// Time Complexity: O(1) - Constant time
+// Space Complexity: O(1) - Constant space
+// Most efficient approach
+function sum_to_n_a(n: number): number {
+    // Handle edge cases
+    if (n <= 0) return 0;
+    
+    // Use the mathematical formula: n * (n + 1) / 2
+    // This is the most efficient approach as it requires only one calculation
+    return n * (n + 1) / 2;
+}
+
+// Implementation B: Iterative approach (for loop)
+// Time Complexity: O(n) - Linear time
+// Space Complexity: O(1) - Constant space
+// Straightforward iterative method
+function sum_to_n_b(n: number): number {
+    // Handle edge cases
+    if (n <= 0) return 0;
+    
+    let sum = 0;
+    // Iterate from 1 to n, adding each number to sum
+    for (let i = 1; i <= n; i++) {
+        sum += i;
+    }
+    return sum;
+}
+
+// Implementation C: Recursive approach
+// Time Complexity: O(n) - Linear time
+// Space Complexity: O(n) - Linear space due to call stack
+// Recursive method with tail recursion optimization
+function sum_to_n_c(n: number): number {
+    // Handle edge cases
+    if (n <= 0) return 0;
+    if (n === 1) return 1;
+    
+    // Recursive case: n + sum of all numbers from 1 to (n-1)
+    // This creates a call stack of depth n
+    return n + sum_to_n_c(n - 1);
+}
+
+// Alternative Implementation C: Tail-recursive version (more efficient)
+// Time Complexity: O(n) - Linear time
+// Space Complexity: O(1) - Constant space (with tail call optimization)
+function sum_to_n_c_optimized(n: number, accumulator: number = 0): number {
+    // Handle edge cases
+    if (n <= 0) return accumulator;
+    
+    // Tail-recursive approach - more efficient than regular recursion
+    return sum_to_n_c_optimized(n - 1, accumulator + n);
+}
+
+// TypeScript interface for function testing
+interface SumFunction {
+    (n: number): number;
+}
+
+// Test cases to verify all implementations work correctly
+const testCases: number[] = [0, 1, 5, 10, 100, 1000];
+
+console.log("=== Testing all implementations ===");
+testCases.forEach(n => {
+    const resultA = sum_to_n_a(n);
+    const resultB = sum_to_n_b(n);
+    const resultC = sum_to_n_c(n);
+    const resultCOpt = sum_to_n_c_optimized(n);
+    
+    console.log(`n=${n}: A=${resultA}, B=${resultB}, C=${resultC}, C_opt=${resultCOpt}`);
+    
+    // Verify all implementations return the same result
+    if (resultA !== resultB || resultB !== resultC || resultC !== resultCOpt) {
+        console.error(`Mismatch for n=${n}`);
+    }
+});
+
+// Performance comparison function
+function performanceTest(n: number, iterations: number = 1000000): void {
+    console.log(`\n=== Performance Test for n=${n} (${iterations} iterations) ===`);
+    
+    // Test Implementation A (Mathematical)
+    console.time('Implementation A (Mathematical)');
+    for (let i = 0; i < iterations; i++) {
+        sum_to_n_a(n);
+    }
+    console.timeEnd('Implementation A (Mathematical)');
+    
+    // Test Implementation B (Iterative)
+    console.time('Implementation B (Iterative)');
+    for (let i = 0; i < iterations; i++) {
+        sum_to_n_b(n);
+    }
+    console.timeEnd('Implementation B (Iterative)');
+    
+    // Test Implementation C (Recursive) - only for small n to avoid stack overflow
+    if (n <= 1000) {
+        console.time('Implementation C (Recursive)');
+        for (let i = 0; i < Math.min(iterations, 10000); i++) {
+            sum_to_n_c(n);
+        }
+        console.timeEnd('Implementation C (Recursive)');
+    }
+    
+    // Test Implementation C Optimized (Tail-recursive)
+    console.time('Implementation C Optimized (Tail-recursive)');
+    for (let i = 0; i < iterations; i++) {
+        sum_to_n_c_optimized(n);
+    }
+    console.timeEnd('Implementation C Optimized (Tail-recursive)');
+}
+
+// Run performance tests
+performanceTest(100);
+performanceTest(1000);
+
+// Complexity Analysis Summary:
+/*
+IMPLEMENTATION A (Mathematical Formula):
+- Time Complexity: O(1) - Constant time
+- Space Complexity: O(1) - Constant space
+- Pros: Fastest, most efficient, handles large numbers well
+- Cons: None significant
+- Best for: Production code, large numbers, performance-critical applications
+
+IMPLEMENTATION B (Iterative):
+- Time Complexity: O(n) - Linear time
+- Space Complexity: O(1) - Constant space
+- Pros: Easy to understand, no stack overflow risk, predictable performance
+- Cons: Slower than mathematical formula for large n
+- Best for: Educational purposes, when mathematical formula is not available
+
+IMPLEMENTATION C (Recursive):
+- Time Complexity: O(n) - Linear time
+- Space Complexity: O(n) - Linear space (call stack)
+- Pros: Elegant, demonstrates recursion concept
+- Cons: Stack overflow risk for large n, slower due to function call overhead
+- Best for: Educational purposes, small numbers, demonstrating recursion
+
+IMPLEMENTATION C OPTIMIZED (Tail-recursive):
+- Time Complexity: O(n) - Linear time
+- Space Complexity: O(1) - Constant space (with tail call optimization)
+- Pros: Combines elegance of recursion with efficiency of iteration
+- Cons: Requires tail call optimization support
+- Best for: Functional programming style, when tail call optimization is available
+*/
